@@ -58,6 +58,15 @@ export default function Home() {
                 Instagram
               </a>
             </li>
+            <li>
+              <a
+                className={`${styles.tile} ${styles.tileLinkedin}`}
+                href={site.linkedinUrl}
+              >
+                <Icon name="linkedin" />
+                LinkedIn
+              </a>
+            </li>
           </ul>
         </nav>
       </main>

@@ -44,9 +44,14 @@
   text-wrap: balance;
 }
 
+/* Instagram and LinkedIn share the last row; the rest take the full width */
 .list {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-3);
+}
+.list > :nth-child(-n + 2) {
+  grid-column: 1 / -1;
 }
 
 /* Links as solid colour blocks; only the main one is taller */
@@ -75,9 +80,8 @@
 }
 .tilePrimary {
   min-height: 6.5rem;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
   background: var(--cream);
   color: var(--green);
   font: 600 var(--text-xl) / 1.1 var(--font-display);
@@ -86,7 +90,8 @@
   background: var(--green-soft);
   color: var(--green);
 }
-.tileInstagram {
+.tileInstagram,
+.tileLinkedin {
   background: var(--blue);
   color: var(--cream);
 }

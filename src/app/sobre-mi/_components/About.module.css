@@ -41,8 +41,9 @@
 }
 
 @media (min-width: 48rem) {
+  /* The text column starts right after the photo, not after a wide empty column */
   .withPhoto {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 38rem);
     align-items: center;
     gap: var(--space-8);
   }

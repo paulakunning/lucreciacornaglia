@@ -22,19 +22,6 @@ export function Hero() {
             </span>
             <Icon name="wordmark" />
           </p>
-          <nav className={styles.nav} aria-label="Contacto">
-            <a className={styles.navLink} href={site.instagramUrl}>
-              Instagram
-            </a>
-            <Button
-              href={site.whatsappUrl}
-              variant="primary"
-              size="sm"
-              icon="whatsapp"
-            >
-              Hablemos por WhatsApp
-            </Button>
-          </nav>
         </div>
         <h1 className={styles.title}>
           <span>De entender los números</span> <span>a mejorar la gestión</span>

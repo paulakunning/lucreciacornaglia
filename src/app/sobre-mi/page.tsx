@@ -7,6 +7,7 @@ import { Hero } from "./_components/Hero";
 import { Method } from "./_components/Method";
 import { Sectors } from "./_components/Sectors";
 import { Services } from "./_components/Services";
+import photo from "@/assets/images/about-photo.jpg";
 
 export const metadata: Metadata = {
   title: { absolute: "Sobre mí | Lucrecia Cornaglia, costos y rentabilidad" },
@@ -19,7 +20,7 @@ export default function AboutPage() {
     <>
       <main>
         <Hero />
-        <About />
+        <About photo={photo} />
         <Services />
         <Sectors />
         <Method />

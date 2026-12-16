@@ -59,16 +59,6 @@
   aspect-ratio: 885 / 182;
 }
 
-/* The contact bar is desktop only */
-.nav {
-  display: none;
-}
-.navLink {
-  font-weight: 600;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 2px;
-}
-
 /* Each line fits whole from 360px up */
 .title {
   font-size: clamp(1.5rem, 7.2vw, 4rem);
@@ -88,13 +78,7 @@
 }
 
 @media (min-width: 56rem) {
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
-  }
   .bar {
-    justify-content: space-between;
     margin-bottom: var(--space-9);
   }
   .logo svg {

@@ -23,6 +23,9 @@ export function Footer() {
           <li>
             <a href={site.instagramUrl}>Instagram</a>
           </li>
+          <li>
+            <a href={site.linkedinUrl}>LinkedIn</a>
+          </li>
         </ul>
         <p className={styles.legal}>
           © <BuildYear /> Lucrecia Cornaglia

@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { INSTAGRAM_URL, SLOGAN, WHATSAPP_URL } from "./expected";
+import { INSTAGRAM_URL, LINKEDIN_URL, SLOGAN, WHATSAPP_URL } from "./expected";
 
-test("links to the landing, WhatsApp and Instagram only", async ({ page }) => {
+test("links to the landing, WhatsApp, Instagram and LinkedIn only", async ({
+  page,
+}) => {
   await page.goto("/");
   await expect(
     page.getByRole("navigation", { name: "Enlaces" }).getByRole("link"),
-  ).toHaveCount(3);
+  ).toHaveCount(4);
   await expect(
     page.getByRole("link", { name: "Conocé mi trabajo" }),
   ).toHaveAttribute("href", "/sobre-mi");
@@ -15,6 +17,10 @@ test("links to the landing, WhatsApp and Instagram only", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Instagram" })).toHaveAttribute(
     "href",
     INSTAGRAM_URL,
+  );
+  await expect(page.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+    "href",
+    LINKEDIN_URL,
   );
 });
 

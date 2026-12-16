@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { INSTAGRAM_URL, SLOGAN, WHATSAPP_URL } from "./expected";
+import { INSTAGRAM_URL, LINKEDIN_URL, SLOGAN, WHATSAPP_URL } from "./expected";
 
 test("the title reads as one sentence", async ({ page }) => {
   await page.goto("/sobre-mi");
@@ -33,13 +33,14 @@ test("every contact link points to the real accounts", async ({ page }) => {
     page
       .locator(selector)
       .evaluateAll((els) => els.map((el) => el.getAttribute("href")));
-  // nav, hero, contact section, footer
-  expect(await hrefs('a[href*="wa.me"]')).toEqual(Array(4).fill(WHATSAPP_URL));
-  // nav, contact section, footer
+  // hero, contact section, footer
+  expect(await hrefs('a[href*="wa.me"]')).toEqual(Array(3).fill(WHATSAPP_URL));
+  // contact section, footer
   expect(await hrefs('a[href*="instagram.com"]')).toEqual(
-    Array(3).fill(INSTAGRAM_URL),
+    Array(2).fill(INSTAGRAM_URL),
   );
-  await expect(page.locator('a[href*="linkedin"]')).toHaveCount(0);
+  // footer
+  expect(await hrefs('a[href*="linkedin.com"]')).toEqual([LINKEDIN_URL]);
 });
 
 for (const path of ["/", "/sobre-mi"]) {
@@ -84,13 +85,17 @@ const aboutParagraphs = async (page: import("@playwright/test").Page) => {
   return { intro: intro!, highlight: highlight! };
 };
 
-test("without a photo, the highlight fills the right column on desktop", async ({
+test("on desktop the text sits beside the photo, left-aligned", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/sobre-mi");
+  const photo = await page
+    .getByRole("img", { name: "Lucrecia Cornaglia" })
+    .boundingBox();
   const { intro, highlight } = await aboutParagraphs(page);
-  expect(highlight.x).toBeGreaterThan(intro.x + intro.width);
+  expect(intro.x).toBeGreaterThan(photo!.x + photo!.width);
+  expect(highlight.x).toBe(intro.x);
 });
 
 test("on phones the highlight stays below the text", async ({ page }) => {

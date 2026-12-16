@@ -14,7 +14,7 @@ Website for Lucrecia Cornaglia, a public accountant in Córdoba, Argentina, who 
 
 Two pages, both in Spanish for her clients:
 
-- **`/`** is the link-in-bio page her Instagram points to. From there, people go to the landing, WhatsApp or Instagram.
+- **`/`** is the link-in-bio page her Instagram points to. From there, people go to the landing, WhatsApp, Instagram or LinkedIn.
 - **`/sobre-mi`** is the landing: who she is, what she does, who she works with, how she works, and a way to get in touch.
 
 Every call to action opens a WhatsApp chat with a prefilled message.
@@ -34,7 +34,7 @@ Every call to action opens a WhatsApp chat with a prefilled message.
   - Each section keeps its styles in its own module.
 - **Fonts served from the site itself** with `next/font`. Visitors' browsers never request Google Fonts.
 - **One SVG sprite with typed icon names.** `<Icon name="…">` only accepts names from `icon-names.ts`, and a test checks that the sprite parses and defines every one of them.
-- **Contact details in one module** (`src/lib/site.ts`). The tests pin the literal WhatsApp and Instagram URLs, so a typo fails CI instead of reaching a client.
+- **Contact details in one module** (`src/lib/site.ts`). The tests pin the literal WhatsApp, Instagram and LinkedIn URLs, so a typo fails CI instead of reaching a client.
 - **Security headers:** a Content Security Policy, `frame-ancestors 'none'`, `nosniff`, a referrer policy, a permissions policy, and no `X-Powered-By`.
   - The trade-off: `script-src` allows `'unsafe-inline'`, because Next inlines its hydration data into static pages.
   - Nonces would force every request to render on the server, and hash-based SRI is still experimental.
@@ -86,11 +86,6 @@ src/
 public/sprite.svg         brand shapes and icons
 tests/e2e/                Playwright suite
 ```
-
-## What's next
-
-- Her portrait. The About section already takes an optional photo.
-- A LinkedIn link once her profile is live.
 
 ## Development
 

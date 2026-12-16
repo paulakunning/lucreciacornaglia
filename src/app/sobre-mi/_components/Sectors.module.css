@@ -46,7 +46,7 @@
   height: 1.75rem;
 }
 
-/* Desktop: title on the left, list on the right; descriptions close on the line */
+/* Desktop: title on the left, list on the right */
 @media (min-width: 56rem) {
   .root {
     padding-block: var(--space-9);
@@ -57,7 +57,8 @@
     gap: var(--space-8);
     align-items: start;
   }
+  /* Under the sector name, past the icon */
   .sector dd {
-    text-align: right;
+    padding-inline-start: calc(3.25rem + var(--space-4));
   }
 }
