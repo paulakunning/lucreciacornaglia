@@ -12,10 +12,10 @@
   width: 100%;
   max-width: 22rem;
 }
-/* Square on phones, 4:5 portrait from tablet up */
+/* Portrait on every screen: a square crop cut off her head on phones */
 .frame {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   border: 6px solid var(--green);
   border-radius: var(--radius-lg);
   background: var(--green-soft);
@@ -46,9 +46,6 @@
     grid-template-columns: minmax(0, 22rem) minmax(0, 38rem);
     align-items: center;
     gap: var(--space-8);
-  }
-  .frame {
-    aspect-ratio: 4 / 5;
   }
 }
 

@@ -57,16 +57,15 @@
 /* Links as solid colour blocks; only the main one is taller */
 .tile {
   display: flex;
-  flex-direction: row-reverse;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 0.6em;
   width: 100%;
   height: 100%;
-  min-height: 4.75rem;
-  padding: 1.25rem;
+  min-height: 3.75rem;
+  padding: 1rem 1.25rem;
   border-radius: var(--radius);
-  font: 600 var(--text-base) / 1.2 var(--font-body);
+  font: 600 var(--text-lg) / 1.2 var(--font-body);
   text-align: left;
   text-decoration: none;
 }
@@ -79,9 +78,8 @@
   flex: none;
 }
 .tilePrimary {
-  min-height: 6.5rem;
-  flex-direction: row;
-  justify-content: flex-start;
+  min-height: 4.5rem;
+  text-align: center;
   background: var(--cream);
   color: var(--green);
   font: 600 var(--text-xl) / 1.1 var(--font-display);
@@ -90,10 +88,13 @@
   background: var(--green-soft);
   color: var(--green);
 }
-.tileInstagram,
-.tileLinkedin {
+.tileInstagram {
   background: var(--blue);
   color: var(--cream);
+}
+.tileLinkedin {
+  background: var(--sky);
+  color: var(--blue);
 }
 
 /* Desktop: two columns, the links start level with the tagline */
