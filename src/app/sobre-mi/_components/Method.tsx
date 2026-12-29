@@ -24,8 +24,8 @@ export function Method() {
           Cómo trabajo
         </h2>
         <p className={styles.intro} data-reveal>
-          No trabajo con fórmulas prearmadas. Dedico tiempo a conocer cada
-          empresa y a trabajar junto a sus dueños y equipos.
+          No uso fórmulas prearmadas. Dedico tiempo a conocer cada empresa, de la
+          mano de sus dueños y equipos.
         </p>
         <ol className={styles.steps}>
           {steps.map(({ title, text }, i) => (

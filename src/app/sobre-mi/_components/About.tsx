@@ -37,9 +37,9 @@ export function About({ photo }: AboutProps) {
               y hace más de 15 años trabajo con productores y empresas.
             </p>
             <p>
-              Con mi experiencia en contabilidad, impuestos, cuestiones
-              laborales y gestión puedo comprender cómo funciona cada negocio y
-              las particularidades de su actividad.
+              Con mi experiencia en contabilidad, impuestos, sueldos y
+              gestión, puedo comprender cómo funciona cada negocio y las
+              particularidades de su actividad.
             </p>
           </div>
           <p className={styles.highlight} data-reveal>
